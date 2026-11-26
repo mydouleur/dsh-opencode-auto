@@ -1,4 +1,4 @@
-﻿/**
+/**
  * dsh-opencode-go-sync — Host plugin.
  *
  * Periodically pulls the workspace's enabled Go catalog from the console
@@ -62,6 +62,26 @@ export class OpencodeGoSync extends TypertRemoteService {
     } else {
       this.logger.warn('[opencode-go-sync] typert registry unavailable; the settings card cannot reach this plugin')
     }
+
+    // OpenCode Go requires the per-conversation routing header
+    // `x-opencode-session` on chat requests, else the server answers
+    // 400 MissingSessionID. Live-verified 2026-11-26: dsh-llm-pi-ai's adapter
+    // dispatches through its OWN header pipeline (profile headers → this
+    // `llm-pi-ai/request-headers` waterfall → harness attribution) and NOT
+    // through upstream pi-ai's session-header-wrapped provider objects, so no
+    // other component adds the header. We add the real sessionId when the
+    // prepared call carries one, and a static fallback otherwise (the server
+    // accepts any value; it exists for routing efficiency). Harness
+    // attribution is applied after this waterfall, so the header survives.
+    ctx.effect(() => ctx.on('llm-pi-ai/request-headers', (request, headers, next) => {
+      if (request && request.provider === this.config.route && typeof headers.has === 'function' && !headers.has('x-opencode-session')) {
+        const sessionId = typeof request.sessionId === 'string' && request.sessionId.length > 0
+          ? request.sessionId
+          : 'dsh-opencode-auto'
+        headers.set('x-opencode-session', sessionId)
+      }
+      return next()
+    }), 'opencode-go-sync: session header waterfall')
 
     // Engine lifecycle: cold start + periodic timer inside, full cleanup out.
     ctx.effect(() => {
