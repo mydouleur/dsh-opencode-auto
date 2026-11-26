@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "OpenCode Go sync",
-    "description": "Periodically syncs the live OpenCode Go model catalog into the opencode-go model route, and shows the model list, sync status and plan usage in Settings.",
+    "description": "Periodically syncs your enabled OpenCode Go models from the console model list into the opencode-go model route, and shows the model list, sync status and plan usage in Settings.",
     "detail": "docs/DETAIL.md"
   },
   "settings": {

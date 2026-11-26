@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Periodically syncs the live OpenCode Go model catalog into the opencode-go route and shows models, sync status and plan usage in Settings.",
+  "description": "Syncs your workspace's enabled OpenCode Go models (console model list) into the opencode-go route and shows models, sync status and plan usage in Settings.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

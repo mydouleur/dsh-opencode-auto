@@ -1,14 +1,19 @@
 /**
- * Live model-catalog parsing and the on-disk cache envelope for the
+ * Console model-catalog parsing and the on-disk cache envelope for the
  * opencode-go-sync plugin.
  *
- * Live source (verified 2026-11-26, see notes/api-facts.md §1):
- *   GET https://opencode.ai/zen/go/v1/models
- *   -> { object: "list", data: [ { id, type, name, limit, modalities,
- *        capabilities, go, cost, api, ... } ] }
+ * Source (verified 2026-11-26): the console's personalized model list
+ *   GET https://opencode.ai/console/api/v1/models   (requires a valid Bearer;
+ *        anonymous or stale keys answer 401 {"_tag":"Unauthorized"})
+ *   -> { "<provider>": { id, name, models: { "<model id>": <models.dev v2
+ *        entry> } }, ... }
+ * Entries under `opencode-go.models` are the models enabled for this
+ * workspace; each value has the same shape as the old public catalog items
+ * (id, type, name, limit, modalities, capabilities, go, ...). The provider
+ * section is absent when the key has no Go subscription.
  *
  * Only `type === 'chat'` items are synced (decision / embedding entries are
- * excluded). Every field is parsed defensively: `data` must be an array,
+ * excluded). Every field is parsed defensively: `models` must be an object,
  * items may miss any optional field, and `cost` / `go` / `api` sub-objects
  * may be missing or null.
  *
@@ -29,28 +34,41 @@ export const CACHE_VERSION = 1
  */
 const REASONING_LEVELS = new Set(['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'])
 
-/** The output row of one live item: a PiAiModelProfile plus card extras. */
+/** The output row of one catalog item: a PiAiModelProfile plus card extras. */
 
 /**
- * Map one raw `/models` payload to syncable model rows.
+ * Map one raw console model-list payload to syncable model rows.
  *
- * @param {any} body - parsed endpoint payload.
+ * The response is grouped by provider; the `opencode-go` section is the
+ * workspace's enabled Go catalog (models.dev v2 entries, keyed by model id).
+ *
+ * @param {any} body - parsed console `/models` payload.
  * @returns {Array<{ profile: object, limitedRegions: boolean }>}
- * @throws {SyncError} bad-shape when `data` is not an array, or empty-catalog
+ * @throws {SyncError} no-go-provider when the `opencode-go` section is
+ *   missing, bad-shape when its `models` object is missing, or empty-catalog
  *   when no chat model survives the filter (never wipe a good catalog).
  */
-export function mapLiveModels(body) {
-  const data = body && body.data
-  if (!Array.isArray(data)) {
-    throw new SyncError('bad-shape', 'models endpoint payload has no "data" array')
+export function mapConsoleModels(body) {
+  const section = body && body['opencode-go']
+  if (!section || typeof section !== 'object' || Array.isArray(section)) {
+    throw new SyncError(
+      'no-go-provider',
+      'console model list has no "opencode-go" section (key has no Go subscription or no Models read permission)',
+    )
+  }
+  const models = section.models
+  if (!models || typeof models !== 'object' || Array.isArray(models)) {
+    throw new SyncError('bad-shape', 'console model list "opencode-go" section has no "models" object')
   }
   const seen = new Set()
   const mapped = []
-  for (const item of data) {
+  for (const [entryKey, item] of Object.entries(models)) {
     if (!item || typeof item !== 'object') continue
     // Per SPEC §4.3.5: a missing `type` is treated as non-chat and skipped.
     if (item.type !== 'chat') continue
-    const id = item.id
+    // SPEC: the `.models` object key IS the model id; item.id is a fallback
+    // away from it only when the entry itself repeats it.
+    const id = typeof item.id === 'string' && item.id.length > 0 ? item.id : entryKey
     if (typeof id !== 'string' || id.length === 0 || seen.has(id)) continue
     seen.add(id)
 
@@ -77,9 +95,9 @@ export function mapLiveModels(body) {
     })
   }
   if (mapped.length === 0) {
-    // Fail-safe per SPEC §4.3.3: an empty live catalog would otherwise wipe
-    // the user's working model list; keep the previous state instead.
-    throw new SyncError('empty-catalog', 'models endpoint listed no chat models; keeping the previous catalog')
+    // Fail-safe per SPEC §4.3.3: an empty catalog would otherwise wipe the
+    // user's working model list; keep the previous state instead.
+    throw new SyncError('empty-catalog', 'console model list listed no chat models; keeping the previous catalog')
   }
   return mapped
 }

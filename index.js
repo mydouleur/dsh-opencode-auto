@@ -1,8 +1,9 @@
 /**
  * dsh-opencode-go-sync — Host plugin.
  *
- * Periodically pulls the live OpenCode Go model catalog
- * (`https://opencode.ai/zen/go/v1/models`) and merge-writes it into the
+ * Periodically pulls the workspace's enabled Go catalog from the console
+ * personalized model list (`https://opencode.ai/console/api/v1/models`,
+ * authenticated) and merge-writes it into the
  * pi-ai `opencode-go` route through the profile config editor, so newly
  * released models appear and delisted ones disappear without touching the
  * user's key configuration. A settings card reads the state through the
@@ -29,10 +30,10 @@ export const Config = z.object({
   enabled: z.boolean().default(true),
   syncIntervalMs: z.number().min(60000).default(3600000),
   timeoutMs: z.number().min(1000).max(60000).default(10000),
-  modelsUrl: z.string().default('https://opencode.ai/zen/go/v1/models'),
+  modelsUrl: z.string().default('https://opencode.ai/console/api/v1/models'),
   usageUrl: z.string().default('https://opencode.ai/zen/go/v1/usage'),
   route: z.string().default('opencode-go'),
-  baseURL: z.string().default('https://opencode.ai/zen/go/v1'),
+  baseURL: z.string().default('https://opencode.ai/inference/go/openai/v1'),
 })
 
 export class OpencodeGoSync extends TypertRemoteService {

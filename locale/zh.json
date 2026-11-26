@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "OpenCode Go 模型同步",
-    "description": "定时把 OpenCode Go 的 live 模型目录同步到 opencode-go 路由，并在设置页展示模型列表、同步状态与套餐用量。",
+    "description": "定时把 console 模型列表中你已 enable 的 OpenCode Go 模型同步到 opencode-go 路由，并在设置页展示模型列表、同步状态与套餐用量。",
     "detail": "docs/DETAIL.md"
   },
   "settings": {

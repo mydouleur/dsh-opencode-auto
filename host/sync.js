@@ -1,27 +1,33 @@
 /**
  * The SWR sync engine (SPEC §4.3):
  *
+ * Sync source: the authenticated console model list
+ * (`GET https://opencode.ai/console/api/v1/models`), i.e. the workspace's
+ * enabled Go catalog. A valid Bearer is mandatory (anonymous requests answer
+ * 401), so a sync without a resolvable key fails before any network call.
+ *
  *   cold start  → cache (rewrite into pi-ai immediately, list survives a
- *                 restart) → background live revalidation; no cache → live pull
+ *                 restart) → background console revalidation; no cache →
+ *                 console pull
  *   periodic    → every syncIntervalMs, single-flight, AbortController + timeout
  *   failures    → only lastError/lastAttemptAt move; models, cache, and the
  *                 pi-ai route configuration keep their last good values
  *   success     → fetch → map → configEditor.edit → atomic cache → memory
  *                 state → ctx.emit('llm/models-updated', route)
  *
- * `isNew` follows SPEC §4.6 option (a): an id is "new" when the live list has
- * it but the previously persisted cache did not. With no prior cache there is
- * no baseline, so nothing is flagged until the first successful sync.
+ * `isNew` follows SPEC §4.6 option (a): an id is "new" when the fetched list
+ * has it but the previously persisted cache did not. With no prior cache there
+ * is no baseline, so nothing is flagged until the first successful sync.
  *
  * @module @local/opencode-go-sync/host/sync
  */
 import { credentialRef } from '@deepseek-ai/dsh-credentials'
 import { fetchJson, messageOf } from './http.js'
-import { CACHE_VERSION, loadCacheEnvelope, mapLiveModels, saveCacheEnvelope } from './models.js'
+import { CACHE_VERSION, loadCacheEnvelope, mapConsoleModels, saveCacheEnvelope } from './models.js'
 import { writeRouteModels } from './pi-ai.js'
 import { USAGE_TIMEOUT_MS, fetchUsage } from './usage.js'
 
-/** Credential reference used for Bearer on /usage (and optionally /models). */
+/** Credential reference used for Bearer on /usage and (mandatory) on the console model list. */
 export const CREDENTIAL_REF_NAME = 'OPENCODE_GO_API_KEY'
 
 /** One-shot retry when a cold-start pi-ai rewrite races plugin activation. */
@@ -148,30 +154,22 @@ export class SyncEngine {
     const controller = new AbortController()
     this.attemptController = controller
     try {
-      // /models is public; attach the key only when resolvable (SPEC §4.5).
+      // The console model list is authenticated: it is the key's personalized
+      // workspace catalog, so a valid Bearer is mandatory (anonymous requests
+      // answer 401). A missing credential fails the attempt without touching
+      // models/cache/pi-ai (SPEC §4.3.3); a rejected key surfaces as the
+      // fetchJson `unauthorized` error in lastError.
       const bearer = await this.resolveKey()
-      let body
-      try {
-        body = await fetchJson(this.config.modelsUrl, {
-          timeoutMs: this.config.timeoutMs,
-          bearer,
-          signal: controller.signal,
-        })
-      } catch (error) {
-        // A stored-but-rejected credential must not break the public catalog
-        // fetch: on 401/403 retry once anonymously (live-verified 2026-11-26:
-        // an invalid OPENCODE_GO_API_KEY makes /models answer 401, while the
-        // same request without Authorization answers 200).
-        if (bearer !== undefined && error !== null && typeof error === 'object' && error.code === 'unauthorized') {
-          body = await fetchJson(this.config.modelsUrl, {
-            timeoutMs: this.config.timeoutMs,
-            signal: controller.signal,
-          })
-        } else {
-          throw error
-        }
+      if (bearer === undefined) {
+        this.lastError = 'missing-credential: OPENCODE_GO_API_KEY is not configured or could not be resolved; the console model list requires a valid key'
+        return false
       }
-      const mapped = mapLiveModels(body)
+      const body = await fetchJson(this.config.modelsUrl, {
+        timeoutMs: this.config.timeoutMs,
+        bearer,
+        signal: controller.signal,
+      })
+      const mapped = mapConsoleModels(body)
       const profiles = mapped.map((entry) => entry.profile)
       if (this.disposed) return false
       await this.enqueuePiAiWrite(profiles)
