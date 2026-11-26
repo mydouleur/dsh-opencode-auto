@@ -1,4 +1,4 @@
-// Client half of @local/opencode-go-sync.
+﻿// Client half of dsh-opencode-auto.
 // Hand-written lazy-CJS browser bundle: it only REGISTERS the factory with
 // the client module loader; the body runs at materialization. It mounts the
 // opencodeGoSync Typert Remote, registers a settings.section sidebar entry
@@ -6,7 +6,7 @@
 // refresh button, sync status line, plan usage bars, and the synced model
 // list. No JSX, no build step, no external dependencies.
 window.__ModuleLoader__.load({
-  id: '@local/opencode-go-sync',
+  id: 'dsh-opencode-auto',
   factory: (require) => {
     var module = { exports: {} };
     var exports = module.exports;
@@ -85,7 +85,7 @@ window.__ModuleLoader__.load({
     const passthrough = () => ({ parse(value) { return value; } });
     const strict = () => ({ mode: 'strict', typeSymbol: 'json', schema: passthrough(), create: () => passthrough() });
     const DESCRIPTOR = (method, parameters) => ({
-      id: `@local/opencode-go-sync#opencodeGoSync/${method}`,
+      id: `dsh-opencode-auto#opencodeGoSync/${method}`,
       service: 'opencodeGoSync',
       namespace: 'opencodeGoSync',
       method,
@@ -97,7 +97,7 @@ window.__ModuleLoader__.load({
       result: strict(),
     });
     const TYPERT_REMOTE = {
-      package: '@local/opencode-go-sync',
+      package: 'dsh-opencode-auto',
       descriptors: [
         DESCRIPTOR('status', []),
         DESCRIPTOR('refresh', []),
@@ -339,7 +339,7 @@ window.__ModuleLoader__.load({
 
     function apply(ctx) {
       const mountReady = ctx.remote.$mount(TYPERT_REMOTE);
-      ctx.effect(() => ctx.locale.register(NS, { zh, en }), '@local/opencode-go-sync: dictionaries');
+      ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-opencode-auto: dictionaries');
       const t = ctx.locale.bind(NS);
 
       const api = async () => {

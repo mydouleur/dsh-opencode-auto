@@ -1,4 +1,4 @@
-/**
+﻿/**
  * dsh-opencode-go-sync — Host plugin.
  *
  * Periodically pulls the workspace's enabled Go catalog from the console
@@ -15,7 +15,7 @@
  * `static Config`. The credentials service stays out of `inject` and is
  * resolved on demand via `ctx.get('credentials')` (SPEC §4.5).
  *
- * @module @local/opencode-go-sync
+ * @module dsh-opencode-auto
  */
 import z from '@deepseek-ai/schemastery'
 import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'

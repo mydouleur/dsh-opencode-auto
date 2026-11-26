@@ -1,4 +1,4 @@
-/**
+﻿/**
  * The SWR sync engine (SPEC §4.3):
  *
  * Sync source: the authenticated console model list
@@ -19,7 +19,7 @@
  * has it but the previously persisted cache did not. With no prior cache there
  * is no baseline, so nothing is flagged until the first successful sync.
  *
- * @module @local/opencode-go-sync/host/sync
+ * @module dsh-opencode-auto/host/sync
  */
 import { credentialRef } from '@deepseek-ai/dsh-credentials'
 import { fetchJson, messageOf } from './http.js'

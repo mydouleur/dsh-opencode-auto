@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Host-face Typert Remote manifest for the `opencodeGoSync` service
  * (SPEC §4.6), registered manually via `ctx.typert.register(TYPERT)`.
  *
@@ -22,11 +22,11 @@
  * error branch — SPEC §4.6's envelope describes this wire shape, and the
  * client's single unwrapRemote() matches it.
  *
- * @module @local/opencode-go-sync/host/remote
+ * @module dsh-opencode-auto/host/remote
  */
 
 /** Package identity of this bundle (must match package.json `name`). */
-export const REMOTE_PACKAGE = '@local/opencode-go-sync'
+export const REMOTE_PACKAGE = 'dsh-opencode-auto'
 
 /** Cordis service key and wire namespace (SPEC §3). */
 export const REMOTE_NAMESPACE = 'opencodeGoSync'

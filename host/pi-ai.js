@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Writing the synced model list into dsh-llm-pi-ai's `opencode-go` route
  * through the profile config editor — the "simple path" of SPEC §2.
  *
@@ -21,7 +21,7 @@
  *   one, we skip the write and report instead of silently dropping their
  *   configuration.
  *
- * @module @local/opencode-go-sync/host/pi-ai
+ * @module dsh-opencode-auto/host/pi-ai
  */
 import { SyncError } from './http.js'
 

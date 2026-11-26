@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Console model-catalog parsing and the on-disk cache envelope for the
  * opencode-go-sync plugin.
  *
@@ -17,7 +17,7 @@
  * items may miss any optional field, and `cost` / `go` / `api` sub-objects
  * may be missing or null.
  *
- * @module @local/opencode-go-sync/host/models
+ * @module dsh-opencode-auto/host/models
  */
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'

@@ -1,4 +1,4 @@
-# dsh-opencode-go-sync
+# dsh-opencode-auto
 
 A [DeepSeek Harness](https://github.com/deepseek-ai) (DSH) plugin that keeps the
 `opencode-go` model route in sync with **your workspace's enabled Go models**

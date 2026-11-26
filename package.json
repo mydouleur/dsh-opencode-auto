@@ -1,8 +1,13 @@
 {
-  "name": "@local/opencode-go-sync",
+  "name": "dsh-opencode-auto",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
+  "license": "MIT",
+  "author": "mydouleur",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mydouleur/dsh-opencode-auto.git"
+  },
   "description": "Syncs your workspace's enabled OpenCode Go models (console model list) into the opencode-go route and shows models, sync status and plan usage in Settings.",
   "exports": {
     ".": "./index.js",

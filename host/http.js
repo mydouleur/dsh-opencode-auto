@@ -1,10 +1,10 @@
-/**
+﻿/**
  * Shared HTTP helper for the OpenCode Go endpoints.
  *
  * Security: the bearer key is only ever placed in the Authorization header.
  * It is never interpolated into error messages, logs, state, or RPC values.
  *
- * @module @local/opencode-go-sync/host/http
+ * @module dsh-opencode-auto/host/http
  */
 
 /** Coded failure for one endpoint operation; `code` is a stable machine key. */

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Plan-usage fetch and defensive parsing for `GET {usageUrl}` (SPEC §4.5/§4.6).
  *
  * Verified response shape (notes/api-facts.md §2):
@@ -11,7 +11,7 @@
  * only need the HTTP status, so both are irrelevant here (fetchJson maps
  * status → coded error before parsing).
  *
- * @module @local/opencode-go-sync/host/usage
+ * @module dsh-opencode-auto/host/usage
  */
 import { fetchJson, SyncError } from './http.js'
 

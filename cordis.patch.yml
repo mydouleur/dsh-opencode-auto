@@ -1,4 +1,4 @@
 - insert:
     - id: opencode-go-sync
-      name: '@local/opencode-go-sync'
+      name: 'dsh-opencode-auto'
       config: {}
