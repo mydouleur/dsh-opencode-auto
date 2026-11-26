@@ -1,0 +1,44 @@
+{
+  "name": "@local/opencode-go-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Periodically syncs the live OpenCode Go model catalog into the opencode-go route and shows models, sync status and plan usage in Settings.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "host",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/schemastery": "^3.19.0",
+    "@deepseek-ai/dsh-home-paths": "^0.2.2-rc.5",
+    "@deepseek-ai/dsh-typert-protocol": "^0.2.2-rc.5",
+    "@deepseek-ai/dsh-credentials": "^0.2.2-rc.5",
+    "@deepseek-ai/dsh-llm": "^0.2.2-rc.5",
+    "@deepseek-ai/dsh-llm-pi-ai": "^0.2.2-rc.5"
+  }
+}

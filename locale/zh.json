@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "OpenCode Go 模型同步",
+    "description": "定时把 OpenCode Go 的 live 模型目录同步到 opencode-go 路由，并在设置页展示模型列表、同步状态与套餐用量。",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "opencodeGoSync": {
+      "navLabel": "OpenCode Go",
+      "title": "OpenCode Go 模型同步",
+      "refresh": "立即刷新",
+      "refreshing": "刷新中…",
+      "lastSync": "上次同步",
+      "never": "从未同步",
+      "source.live": "实时",
+      "source.cache": "缓存",
+      "source.none": "无数据",
+      "error.title": "同步出错",
+      "usage.title": "套餐用量",
+      "usage.rolling": "滚动窗口",
+      "usage.weekly": "每周",
+      "usage.monthly": "每月",
+      "usage.resetsAt": "重置时间",
+      "usage.unavailable": "用量不可用",
+      "usage.missingCredential": "未找到 API key 凭据。请在凭据页配置 OPENCODE_GO_API_KEY 后查看用量。",
+      "models.title": "模型列表",
+      "models.empty": "还没有同步到模型",
+      "badge.limitedRegions": "区域限制",
+      "badge.new": "新增",
+      "retry": "重试",
+      "loading": "加载中…"
+    }
+  }
+}

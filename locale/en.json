@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "OpenCode Go sync",
+    "description": "Periodically syncs the live OpenCode Go model catalog into the opencode-go model route, and shows the model list, sync status and plan usage in Settings.",
+    "detail": "docs/DETAIL.md"
+  },
+  "settings": {
+    "opencodeGoSync": {
+      "navLabel": "OpenCode Go",
+      "title": "OpenCode Go model sync",
+      "refresh": "Refresh now",
+      "refreshing": "Refreshing…",
+      "lastSync": "Last synced",
+      "never": "Never",
+      "source.live": "Live",
+      "source.cache": "Cache",
+      "source.none": "No data",
+      "error.title": "Sync error",
+      "usage.title": "Plan usage",
+      "usage.rolling": "Rolling window",
+      "usage.weekly": "Weekly",
+      "usage.monthly": "Monthly",
+      "usage.resetsAt": "Resets",
+      "usage.unavailable": "Usage unavailable",
+      "usage.missingCredential": "No API key credential found. Add OPENCODE_GO_API_KEY on the credentials page to see usage.",
+      "models.title": "Models",
+      "models.empty": "No models synced yet",
+      "badge.limitedRegions": "Region limited",
+      "badge.new": "New",
+      "retry": "Retry",
+      "loading": "Loading…"
+    }
+  }
+}
